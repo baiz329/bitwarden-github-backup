@@ -1,0 +1,34 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22']
+    steps:
+      # Pinned to commit SHAs (v1.0.3, F9): a floating `v4` tag can move
+      # under us. SHAs resolved 2026-11-28 via the GitHub API
+      # (actions/checkout v4, actions/setup-node v4).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: run tests
+        run: npm test
+      - name: check line endings (no CRLF in the tree)
+        if: runner.os == 'Linux'
+        run: |
+          if grep -rlP '\r' --exclude-dir=.git .; then
+            echo "CRLF found in the files above" >&2
+            exit 1
+          fi
+          echo "no CRLF"
