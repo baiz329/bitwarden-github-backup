@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>密码备份 · Bitwarden → GitHub</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/skin-modern.css" id="skin-modern">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/overview">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5.4c0 4.3-2.9 7.7-7 9.6-4.1-1.9-7-5.3-7-9.6V6l7-3z"/>
+          <circle cx="12" cy="11" r="1.5"/>
+          <path d="M12 12.5V15"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>密码备份</strong><small>Bitwarden → GitHub</small></span>
+    </a>
+
+    <nav class="nav">
+      <a href="#/overview" data-nav="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>概览</span>
+      </a>
+      <a href="#/settings" data-nav="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>设置</span>
+      </a>
+      <a href="#/history" data-nav="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>
+        <span>运行记录</span>
+      </a>
+      <a href="#/restore" data-nav="restore">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>版本与恢复</span>
+      </a>
+      <a href="#/logs" data-nav="logs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>日志</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="pill chip" id="side-status"><span class="dot"></span> 连接中…</div>
+      <div class="foot-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-prefs" type="button" title="外观与快捷键（?）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <span>外观</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-logout" type="button" title="退出登录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5"/><path d="M15 12H4"/></svg>
+          <span>退出</span>
+        </button>
+      </div>
+      <p class="sidebar-note" id="side-note">后台仅在本机监听。请勿直接暴露到公网。</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button class="icon-btn" type="button" data-sidebar-toggle title="收起 / 展开侧栏（[）" aria-label="收起或展开侧栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <div>
+          <h1 id="page-title">概览</h1>
+          <p class="sub" id="page-sub">正在加载状态…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip" id="chip-next">下次：—</span>
+        <button class="btn" id="btn-reload-settings" hidden>放弃修改</button>
+        <button class="btn btn-primary" id="btn-save-top" hidden>保存设置</button>
+        <button class="btn btn-primary" id="btn-backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          立即备份
+        </button>
+        <button class="icon-btn" type="button" data-theme-cycle title="切换明暗（T）" aria-label="切换明暗模式">
+          <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <!-- ============ 概览 ============ -->
+    <section class="page" id="page-overview">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">上次备份</div>
+          <div class="stat-value small" id="s-last">—</div>
+          <div class="stat-hint" id="s-last-hint">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">密码库条目</div>
+          <div class="stat-value" id="s-items">—</div>
+          <div class="stat-hint" id="s-items-hint">最近一次成功备份</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">备份文件</div>
+          <div class="stat-value small" id="s-file">—</div>
+          <div class="stat-hint" id="s-file-hint">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">下次运行</div>
+          <div class="stat-value small" id="s-next">—</div>
+          <div class="stat-hint" id="s-next-hint">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">备份范围</div>
+          <div class="stat-value small" id="s-coverage">—</div>
+          <div class="stat-hint" id="s-coverage-hint">个人库 · 组织库 · 附件</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>最近一次运行</h2>
+              <p class="desc" id="run-desc">—</p>
+            </div>
+            <span class="badge idle" id="run-badge">—</span>
+          </div>
+          <div class="card-body">
+            <div class="timeline" id="run-steps">
+              <div class="empty">还没有运行记录</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>仓库与推送</h2>
+              <p class="desc">GitHub 那边的实际状态</p>
+            </div>
+            <a class="btn btn-sm" href="#/restore">查看版本</a>
+          </div>
+          <div class="card-body">
+            <dl class="kv" id="repo-kv">
+              <dt>仓库</dt><dd>—</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>看门狗</h2>
+            <p class="desc">区分「跑失败了」和「根本没跑」</p>
+          </div>
+          <button class="btn btn-sm" id="btn-check-watchdog">立即检查</button>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <dl class="kv" id="watchdog-kv">
+              <dt>心跳</dt><dd>—</dd>
+            </dl>
+            <dl class="kv" id="watchdog-kv2">
+              <dt>反查</dt><dd>—</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>最近运行记录</h2>
+            <p class="desc">最多保留 200 条</p>
+          </div>
+          <a class="btn btn-sm" href="#/history">全部记录</a>
+        </div>
+        <div class="card-body tight">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>开始时间</th><th>触发</th><th>结果</th><th>变化</th><th class="num">条目</th><th class="num">耗时</th></tr>
+              </thead>
+              <tbody id="recent-body">
+                <tr><td colspan="6" class="empty">还没有运行记录</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 设置 ============ -->
+    <section class="page" id="page-settings" hidden>
+      <form id="settings-form" autocomplete="off">
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>备份计划</h2><p class="desc">定时器只在触发时拉起 bw，其余时间进程处于 idle</p></div>
+            <label class="switch">
+              <input type="checkbox" data-path="schedule.enabled" id="schedule-enabled">
+              <span class="track"></span>
+              <span class="switch-label">启用定时备份</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label>调度方式</label>
+                <div class="seg" id="mode-seg">
+                  <button type="button" data-mode="cron">Cron 表达式</button>
+                  <button type="button" data-mode="interval">固定间隔</button>
+                </div>
+                <input type="hidden" data-path="schedule.mode" id="schedule-mode">
+                <span class="hint">建议避开已有备份任务的时间段（例如会短暂停止密码库服务的窗口）。</span>
+              </div>
+              <div class="field" id="field-interval">
+                <label for="interval">间隔（分钟）</label>
+                <input class="input" type="number" min="5" max="43200" id="interval" data-path="schedule.intervalMinutes">
+                <span class="hint">1440 = 每天一次。上次运行结束后开始计时。</span>
+              </div>
+              <div class="field full" id="field-cron">
+                <label for="cron">Cron 表达式（分 时 日 月 周）</label>
+                <div class="input-group">
+                  <input class="input mono" id="cron" data-path="schedule.cron" placeholder="0 3 * * *">
+                  <button class="btn" type="button" data-cron="0 3 * * *">每天 03:00</button>
+                  <button class="btn" type="button" data-cron="0 */6 * * *">每 6 小时</button>
+                  <button class="btn" type="button" data-cron="0 4 * * 0">每周日 04:00</button>
+                </div>
+                <span class="hint" id="cron-hint">按容器时区解释，当前：—</span>
+              </div>
+              <div class="field full">
+                <label>避开时段（可选）</label>
+                <div class="input-group">
+                  <input class="input mono" id="avoid-start" data-path="schedule.avoidStart" placeholder="23:30" maxlength="5">
+                  <span class="hint">至</span>
+                  <input class="input mono" id="avoid-end" data-path="schedule.avoidEnd" placeholder="04:00" maxlength="5">
+                </div>
+                <span class="hint">在这个本地时间段内不启动备份（可跨午夜），自动顺延到结束后。手动「立即备份」不受限制。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>密码库连接</h2><p class="desc">官方 bw CLI，API Key 登录后解锁</p></div>
+            <span class="badge idle" id="bw-badge">未检测</span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="server-url">服务地址</label>
+                <input class="input" id="server-url" data-path="bw.serverUrl" placeholder="https://vault.example.com" spellcheck="false">
+                <span class="hint">自建 Vaultwarden / Bitwarden 的地址，留空则使用官方云端。</span>
+              </div>
+              <div class="field">
+                <label for="client-id">Client ID</label>
+                <input class="input mono" id="client-id" data-secret="bwClientId" placeholder="user.xxxxxxxx-xxxx-…" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="client-secret">Client Secret</label>
+                <input class="input mono" type="password" id="client-secret" data-secret="bwClientSecret" placeholder="留空保持不变" spellcheck="false">
+              </div>
+              <div class="field full">
+                <label for="bw-password">主密码</label>
+                <input class="input" type="password" id="bw-password" data-secret="bwPassword" placeholder="留空保持不变">
+                <span class="hint">用于自动解锁密码库。会以 AES-256-GCM 加密后保存在服务器上。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>导出与加密</h2><p class="desc">bw export --format encrypted_json</p></div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="export-password">导出加密口令</label>
+                <input class="input" type="password" id="export-password" data-secret="exportPassword" placeholder="留空保持不变">
+                <span class="hint warn">必须与主密码不同，并且要单独保存在密码库之外，否则保险库打不开时备份也解不开。</span>
+              </div>
+              <div class="field">
+                <label for="export-password-confirm">再输一次导出密码</label>
+                <input class="input" type="password" id="export-password-confirm" placeholder="仅新设置时填写" autocomplete="new-password">
+                <span class="hint">输错导出密码会让你以为有备份、实际打不开，所以要求二次确认。</span>
+              </div>
+              <div class="field">
+                <label for="file-prefix">文件名前缀</label>
+                <input class="input mono" id="file-prefix" data-path="export.filePrefix" placeholder="vault">
+                <span class="hint">生成 <code>vault-20261127-030000.json</code> 这样的文件名。</span>
+              </div>
+              <div class="field full">
+                <label class="switch">
+                  <input type="checkbox" data-path="export.attachments" id="attachments">
+                  <span class="track"></span>
+                  <span class="switch-label">同时备份附件</span>
+                </label>
+                <span class="hint">导出 JSON 本身不含附件。开启后会逐个下载、打成一个 tar.gz，再用导出密码加密后推送。</span>
+              </div>
+              <div class="field full">
+                <label class="switch">
+                  <input type="checkbox" data-path="export.organizations" id="organizations">
+                  <span class="track"></span>
+                  <span class="switch-label">同时备份组织库</span>
+                </label>
+                <span class="hint">账号所属的每个组织单独导一份加密文件（文件名带组织名）。关闭后只备份个人库，组织条目将不在备份里。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>GitHub 仓库</h2><p class="desc">token 只勾选这一个仓库的 Contents 读写权限</p></div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="repo-url">仓库</label>
+                <input class="input mono" id="repo-url" data-path="repo.url" placeholder="your-name/vault-backup" spellcheck="false">
+                <span class="hint">支持 <code>owner/repo</code> 或完整 git 地址，仓库必须是私有的。</span>
+              </div>
+              <div class="field">
+                <label for="branch">分支</label>
+                <input class="input mono" id="branch" data-path="repo.branch" placeholder="main">
+              </div>
+              <div class="field full">
+                <label for="github-token">Fine-grained token</label>
+                <input class="input mono" type="password" id="github-token" data-secret="githubToken" placeholder="留空保持不变" spellcheck="false">
+                <span class="hint">Repository access 只选这个仓库，Permissions → Contents: Read and write。建议 90 天轮换一次。</span>
+              </div>
+              <div class="field">
+                <label for="retention-mode">保留策略</label>
+                <select class="select" id="retention-mode" data-path="retention.mode">
+                  <option value="keep-last-n">只保留最近 N 个版本</option>
+                  <option value="tiered">分级保留（日 / 周 / 月）</option>
+                  <option value="keep-all">全部保留</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="retention-keep">保留个数 N</label>
+                <input class="input" type="number" min="1" max="3650" id="retention-keep" data-path="retention.keep">
+                <span class="hint">加密导出每次都不同，git 帮不上忙，仓库大小全靠这里控制。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>通知</h2><p class="desc">成功、失败都可以发，支持 Bark / ntfy / Gotify / Telegram / Webhook</p></div>
+            <button class="btn btn-sm" type="button" id="btn-test-notify">发送测试通知</button>
+          </div>
+          <div class="card-body">
+            <div class="field" style="margin-bottom:18px">
+              <label for="notify-events">触发条件</label>
+              <select class="select" id="notify-events" data-path="notify.events">
+                <option value="always">成功和失败都通知</option>
+                <option value="failure">只通知失败</option>
+                <option value="success">只通知成功</option>
+                <option value="never">不通知</option>
+              </select>
+            </div>
+
+            <div class="provider" data-provider>
+              <div class="provider-head">
+                <div><h3>Bark（iOS）</h3><p class="desc">iOS 上最省事的一个，接口就是一条 HTTP 请求</p></div>
+                <label class="switch"><input type="checkbox" data-path="notify.bark.enabled" data-toggle><span class="track"></span><span class="switch-label">启用</span></label>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bark-server">服务器</label>
+                  <input class="input mono" id="bark-server" data-path="notify.bark.server" placeholder="https://api.day.app" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="bark-key">Device Key</label>
+                  <input class="input mono" type="password" id="bark-key" data-secret="barkKey" placeholder="在 Bark App 首页复制" spellcheck="false">
+                </div>
+              </div>
+            </div>
+
+            <div class="provider" data-provider>
+              <div class="provider-head">
+                <div><h3>ntfy</h3><p class="desc">安卓和跨平台都能用，可自建，也可用公共实例</p></div>
+                <label class="switch"><input type="checkbox" data-path="notify.ntfy.enabled" data-toggle><span class="track"></span><span class="switch-label">启用</span></label>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ntfy-server">服务器</label>
+                  <input class="input mono" id="ntfy-server" data-path="notify.ntfy.server" placeholder="https://ntfy.sh" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="ntfy-topic">Topic</label>
+                  <input class="input mono" type="password" id="ntfy-topic" data-secret="ntfyTopic" placeholder="建议用一段随机字符串" spellcheck="false">
+                </div>
+                <div class="field full">
+                  <label for="ntfy-token">访问令牌（可选）</label>
+                  <input class="input mono" type="password" id="ntfy-token" data-secret="ntfyToken" placeholder="公开实例留空即可" spellcheck="false">
+                </div>
+              </div>
+            </div>
+
+            <div class="provider" data-provider>
+              <div class="provider-head">
+                <div><h3>Gotify</h3><p class="desc">自建推送服务，适合安卓</p></div>
+                <label class="switch"><input type="checkbox" data-path="notify.gotify.enabled" data-toggle><span class="track"></span><span class="switch-label">启用</span></label>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="gotify-server">服务器</label>
+                  <input class="input mono" id="gotify-server" data-path="notify.gotify.server" placeholder="https://gotify.example.com" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="gotify-token">App Token</label>
+                  <input class="input mono" type="password" id="gotify-token" data-secret="gotifyToken" placeholder="在 Gotify 里创建应用后获取" spellcheck="false">
+                </div>
+              </div>
+            </div>
+
+            <div class="provider" data-provider>
+              <div class="provider-head">
+                <div><h3>Telegram</h3><p class="desc">通过 Bot 发消息，国内需要自备网络条件</p></div>
+                <label class="switch"><input type="checkbox" data-path="notify.telegram.enabled" data-toggle><span class="track"></span><span class="switch-label">启用</span></label>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="telegram-chat">Chat ID</label>
+                  <input class="input mono" id="telegram-chat" data-path="notify.telegram.chatId" placeholder="123456789" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="telegram-token">Bot Token</label>
+                  <input class="input mono" type="password" id="telegram-token" data-secret="telegramToken" placeholder="从 @BotFather 获取" spellcheck="false">
+                </div>
+              </div>
+            </div>
+
+            <div class="provider" data-provider>
+              <div class="provider-head">
+                <div><h3>通用 Webhook</h3><p class="desc">推给任意能收 JSON 的服务，比如自建的告警网关</p></div>
+                <label class="switch"><input type="checkbox" data-path="notify.webhook.enabled" data-toggle><span class="track"></span><span class="switch-label">启用</span></label>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="webhook-url">URL</label>
+                  <input class="input mono" type="password" id="webhook-url" data-secret="webhookUrl" placeholder="https://example.com/hooks/…" spellcheck="false">
+                  <span class="hint">POST JSON：<code>{ event, title, message, timestamp, meta }</code>。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>看门狗</h2><p class="desc">正向心跳 + 从 GitHub 反查</p></div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="switch">
+                  <input type="checkbox" data-path="watchdog.heartbeatEnabled" id="heartbeat-enabled">
+                  <span class="track"></span><span class="switch-label">启用正向心跳</span>
+                </label>
+                <span class="hint">每次跑完 ping 一下 healthchecks / uptime-kuma，失败时 ping <code>/fail</code>。</span>
+              </div>
+              <div class="field">
+                <label for="healthcheck-url">心跳地址</label>
+                <div class="input-group">
+                  <input class="input mono" type="password" id="healthcheck-url" data-secret="healthcheckUrl" placeholder="https://hc-ping.com/…">
+                  <button class="btn" type="button" id="btn-test-heartbeat">测试</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="switch">
+                  <input type="checkbox" data-path="watchdog.reverseEnabled" id="reverse-enabled">
+                  <span class="track"></span><span class="switch-label">启用反向看门狗</span>
+                </label>
+                <span class="hint">定时从 GitHub 读取 <code>last-run.json</code>：超时未更新说明任务根本没跑。</span>
+              </div>
+              <div class="field">
+                <label for="stale-hours">超时阈值（小时）</label>
+                <input class="input" type="number" min="1" max="8760" id="stale-hours" data-path="watchdog.staleHours">
+              </div>
+              <div class="field">
+                <label for="cooldown-hours">告警冷却（小时）</label>
+                <input class="input" type="number" min="1" max="720" id="cooldown-hours" data-path="watchdog.cooldownHours">
+              </div>
+              <div class="field" style="justify-content:flex-end">
+                <button class="btn" type="button" id="btn-check-watchdog2">立即反查一次</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>运行环境</h2><p class="desc">只读信息</p></div>
+          </div>
+          <div class="card-body">
+            <dl class="kv" id="about-kv">
+              <dt>版本</dt><dd>—</dd>
+            </dl>
+          </div>
+        </div>
+
+      </form>
+
+      <form id="password-form" autocomplete="off">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>后台登录密码</h2><p class="desc">账号固定为 admin，只能改密码</p></div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="pw-current">当前密码</label>
+                <input class="input" type="password" id="pw-current" autocomplete="current-password">
+              </div>
+              <div class="field">
+                <label for="pw-next">新密码（至少 10 位）</label>
+                <input class="input" type="password" id="pw-next" autocomplete="new-password">
+              </div>
+              <div class="field">
+                <label for="pw-confirm">再输一次</label>
+                <input class="input" type="password" id="pw-confirm" autocomplete="new-password">
+              </div>
+              <div class="field" style="justify-content:flex-end">
+                <button class="btn" type="submit">更新密码</button>
+              </div>
+            </div>
+            <p class="hint" style="margin-top:8px">更新后所有已登录会话立即失效，需要用新密码重新登录。</p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ 运行记录 ============ -->
+    <section class="page" id="page-history" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>全部运行记录</h2><p class="desc" id="history-desc">—</p></div>
+          <button class="btn btn-sm" id="btn-refresh-history">刷新</button>
+        </div>
+        <div class="card-body tight">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>开始时间</th><th>触发</th><th>结果</th><th>变化</th><th class="num">条目</th><th class="num">耗时</th><th>提交</th><th></th></tr>
+              </thead>
+              <tbody id="history-body">
+                <tr><td colspan="8" class="empty">还没有运行记录</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="run-detail" hidden>
+        <div class="card-head">
+          <div><h2>运行详情</h2><p class="desc" id="detail-desc">—</p></div>
+          <button class="btn btn-sm" id="btn-close-detail">关闭</button>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="timeline" id="detail-steps"></div>
+            <dl class="kv" id="detail-kv"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 版本与恢复 ============ -->
+    <section class="page" id="page-restore" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>本地版本</h2><p class="desc" id="versions-desc">来自本地仓库副本，已推送的版本同时存在于 GitHub</p></div>
+          <button class="btn btn-sm" id="btn-refresh-versions">刷新</button>
+        </div>
+        <div class="card-body tight">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>文件</th><th>类型</th><th class="num">大小</th><th>时间</th><th></th></tr>
+              </thead>
+              <tbody id="versions-body">
+                <tr><td colspan="5" class="empty">还没有备份文件</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h2>怎么恢复</h2><p class="desc">推荐每季度演练一次，确认备份真的能用</p></div>
+        </div>
+        <div class="card-body">
+          <div class="notice" style="margin-bottom:16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+            <div>
+              <strong>恢复需要一个空的 Bitwarden / Vaultwarden 账号。</strong>
+              不要往正在使用的库里直接导入，会生成重复条目。先导入到新账号确认内容完整，再决定是否迁移。
+            </div>
+          </div>
+
+          <div class="section-title">方式一：网页下载</div>
+          <p class="hint" style="color:var(--muted);font-size:12.5px">在上面的版本表里点「下载」，拿到的仍然是加密文件，需要在本地用导出密码解锁。</p>
+
+          <div class="section-title">方式二：命令行（推荐）</div>
+          <pre class="code-block" id="restore-cmd">git clone …
+</pre>
+
+          <div class="section-title">方式三：直接用 bw 导入</div>
+          <pre class="code-block">bw login                 # 登录目标账号（空库）
+# 加密导出必须用 bitwardenpasswordprotected，并指定「导出加密口令」（不是主密码）
+BW_EXPORT_PASSWORD='<导出口令>' bw import bitwardenpasswordprotected ./vault/vault-20261127-030000.json --passwordenv BW_EXPORT_PASSWORD</pre>
+
+          <div class="section-title">附件怎么解开</div>
+          <pre class="code-block">node src/cli.js decrypt-attachments ./vault/attachments/vault-attachments-20261127-030000.tar.gz.enc ./attachments.tar.gz
+tar -xzf ./attachments.tar.gz -C ./attachments</pre>
+
+          <p class="hint" style="margin-top:14px;color:var(--muted);font-size:12.5px">
+            导出文件不含回收站和密码历史，这是 bw CLI 本身的限制，任何基于官方导出的备份都一样。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 日志 ============ -->
+    <section class="page" id="page-logs" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>服务日志</h2><p class="desc" id="logs-desc">进程内最近 400 行，凭据已脱敏</p></div>
+          <div class="row-inline">
+            <button class="btn btn-sm" id="btn-copy-logs">复制</button>
+            <button class="btn btn-sm" id="btn-refresh-logs">刷新</button>
+          </div>
+        </div>
+        <div class="log-tools">
+          <input class="input" type="search" id="log-filter" placeholder="筛选关键字（按 / 聚焦）" autocomplete="off">
+          <div class="seg" id="log-level">
+            <button type="button" data-level="all" class="active">全部</button>
+            <button type="button" data-level="warn">警告及以上</button>
+            <button type="button" data-level="error">仅错误</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="log-auto"><span class="track"></span><span class="switch-label">每 3 秒刷新</span></label>
+        </div>
+        <div class="log-view" id="log-view"><div class="empty">加载中…</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="dialog" id="prefs-dialog" aria-labelledby="prefs-title">
+  <div class="card-head">
+    <div><h2 id="prefs-title">外观与快捷键</h2><p class="desc">只保存在当前浏览器，不影响备份设置</p></div>
+    <button class="btn btn-sm btn-ghost" type="button" data-close>关闭</button>
+  </div>
+  <div class="card-body">
+    <div class="pref-row"><span>皮肤</span>
+      <div class="seg"><button type="button" data-set-skin="modern">现代</button><button type="button" data-set-skin="classic">经典</button></div>
+    </div>
+    <div class="pref-row"><span>明暗</span>
+      <div class="seg"><button type="button" data-set-theme="light">浅色</button><button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="system">跟随系统</button></div>
+    </div>
+    <div class="pref-row pref-sidebar"><span>侧栏</span>
+      <button class="btn btn-sm" type="button" data-sidebar-toggle>收起 / 展开</button>
+    </div>
+    <div class="section-title">快捷键</div>
+    <dl class="shortcut-list">
+      <dt><kbd>1</kbd> – <kbd>5</kbd></dt><dd>切换到 概览 / 设置 / 运行记录 / 版本与恢复 / 日志</dd>
+      <dt><kbd>T</kbd></dt><dd>浅色 → 深色 → 跟随系统</dd>
+      <dt><kbd>[</kbd></dt><dd>收起 / 展开侧栏</dd>
+      <dt><kbd>Ctrl</kbd> <kbd>S</kbd></dt><dd>在设置页保存</dd>
+      <dt><kbd>/</kbd></dt><dd>在日志页聚焦筛选框</dd>
+      <dt><kbd>?</kbd></dt><dd>打开本面板</dd>
+    </dl>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
