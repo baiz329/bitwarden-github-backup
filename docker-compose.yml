@@ -1,0 +1,76 @@
+services:
+  bitwarden-github-backup:
+    build: .
+    image: bitwarden-github-backup:latest
+    container_name: bitwarden-github-backup
+    restart: unless-stopped
+
+    # The admin UI must never be exposed directly to the internet.
+    # Keep it on the host loopback and put a reverse proxy with HTTPS in front
+    # if you really need remote access.
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      # Bind mounts: a fresh host directory is created as root, and the
+      # entrypoint (scripts/docker-entrypoint.sh) chowns it to bwb on boot,
+      # so a clean first start works. The master key stays on the host.
+      - ./data:/var/data          # settings, encrypted credentials, local repo clone
+      - ./secrets:/var/key        # master key (0600), keep it out of the program dir
+
+    environment:
+      # Inside the container we must bind 0.0.0.0 for the port mapping above to
+      # reach it; the host side stays on 127.0.0.1.
+      BWB_HOST: "0.0.0.0"
+      BWB_PORT: "8080"
+      TZ: "${TZ:-Asia/Shanghai}"
+
+      # Behind an HTTPS reverse proxy: set TRUST_PROXY=1 so login rate limiting
+      # sees the real client IP and the session cookie gets the Secure flag.
+      BWB_TRUST_PROXY: "${BWB_TRUST_PROXY:-0}"
+      BWB_COOKIE_SECURE: "${BWB_COOKIE_SECURE:-auto}"
+
+      # Optional: everything below can be left empty and configured in the UI
+      # after the first start. Env values override what is stored.
+      BW_CLIENTID: "${BW_CLIENTID:-}"
+      BW_CLIENTSECRET: "${BW_CLIENTSECRET:-}"
+      BW_PASSWORD: "${BW_PASSWORD:-}"
+      EXPORT_PASSWORD: "${EXPORT_PASSWORD:-}"
+      BW_URL_SERVER: "${BW_URL_SERVER:-}"
+      GITHUB_TOKEN: "${GITHUB_TOKEN:-}"
+      GITHUB_REPO: "${GITHUB_REPO:-}"
+      CRON: "${CRON:-}"
+
+      # First-boot admin password (>= 10 chars). Unset = set it in the browser.
+      BWB_ADMIN_PASSWORD: "${BWB_ADMIN_PASSWORD:-}"
+
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Minimum capabilities the entrypoint needs (v1.0.3, F3): it runs as
+    # root just long enough to chown the bind mounts (CHOWN) and then drops
+    # to uid 10001 via su-exec (SETUID/SETGID). Without these, cap_drop: ALL
+    # makes su-exec fail with EPERM and the container restart-loops — the
+    # default compose deployment never started. Everything else stays
+    # dropped; see docs/SECURITY.md.
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

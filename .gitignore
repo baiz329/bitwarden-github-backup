@@ -1,0 +1,11 @@
+# runtime data (never commit)
+data/
+secrets/
+*.enc
+*.log
+.env
+
+# local test / drill artifacts
+.drill/
+tmp/
+node_modules/

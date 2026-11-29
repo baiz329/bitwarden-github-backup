@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log*
+data
+secrets
+.git
+.gitignore
+.drill
+docs/screenshots
+reviews
+*.md.bak

@@ -1,0 +1,41 @@
+{
+  "name": "bitwarden-github-backup",
+  "version": "1.0.4",
+  "description": "Scheduled, encrypted, change-aware Bitwarden / Vaultwarden vault backups pushed to your own private GitHub repository.",
+  "license": "MIT",
+  "private": false,
+  "main": "src/index.js",
+  "bin": {
+    "bwb": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "backup": "node src/cli.js backup",
+    "status": "node src/cli.js status",
+    "test": "node --test"
+  },
+  "keywords": [
+    "bitwarden",
+    "vaultwarden",
+    "backup",
+    "github",
+    "encrypted",
+    "self-hosted"
+  ],
+  "files": [
+    "src",
+    "scripts",
+    "docs",
+    "tests",
+    "Dockerfile",
+    "docker-compose.yml",
+    "README.md",
+    "README_EN.md",
+    "CHANGELOG.md",
+    ".env.example",
+    "LICENSE"
+  ]
+}
